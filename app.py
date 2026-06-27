@@ -1,8 +1,11 @@
 
+
 import streamlit as st
 import anthropic
+import os
 
-client = anthropic.Anthropic(api_key="YOUR_KEY_HERE")
+api_key = st.secrets.get("ANTHROPIC_API_KEY", "")
+client = anthropic.Anthropic(api_key=api_key)
 
 st.title("Achieve Your Dream")
 st.subheader("Your Personal AI Coach")
@@ -11,7 +14,6 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 goal = st.text_input("What is your dream goal?")
-
 user_input = st.text_input("Ask me anything...")
 
 if st.button("Send"):
